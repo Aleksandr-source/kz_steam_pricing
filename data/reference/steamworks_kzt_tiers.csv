@@ -1,0 +1,11 @@
+usd_base,kzt_suggested,steamworks_model,effective_date,source
+4.99,1500,empirical_modal_post2022,2026-12-01,Observed Steam Store modal KZT tier (n=52/77; verify via SteamDB)
+9.99,2900,empirical_modal_post2022,2026-12-01,Observed Steam Store modal KZT tier (n=35/129; Valve=2880; verify via SteamDB)
+14.99,4100,empirical_modal_post2022,2026-12-01,Observed Steam Store modal KZT tier (n=30/83; verify via SteamDB)
+19.99,5200,empirical_modal_post2022,2026-12-01,Observed Steam Store modal KZT tier (n=37/198; verify via SteamDB)
+24.99,6400,empirical_modal_post2022,2026-12-01,Observed Steam Store modal KZT tier (n=11/40; verify via SteamDB)
+29.99,7600,empirical_modal_post2022,2026-12-01,Observed Steam Store modal KZT tier (n=21/110; verify via SteamDB)
+39.99,9300,empirical_modal_post2022,2026-12-01,Observed Steam Store modal KZT tier (verify via SteamDB)
+49.99,12000,empirical_modal_post2022,2026-12-01,Interpolated post-2022 tier (verify via SteamDB)
+59.99,13900,empirical_modal_post2022,2026-12-01,Valve Half-Life Alyx KZT price (verify via SteamDB)
+69.99,16500,empirical_modal_post2022,2026-12-01,Observed Steam Store modal KZT tier (verify via SteamDB)

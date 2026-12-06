@@ -1,0 +1,76 @@
+project:
+  name: kz_steam_pricing
+  random_seed: 42
+  snapshot_date: "2026-11-30"
+  release_window_years: null
+
+reference:
+  fx_kzt_per_usd: 458.13
+  fx_date: "2026-11-30"
+  fx_source: "National Bank of Kazakhstan (nationalbank.kz)"
+  steamworks_tiers_csv: "data/reference/steamworks_kzt_tiers.csv"
+
+collection:
+  sqlite_path: "data/raw/steam_cache.sqlite"
+  player_summaries_batch_size: 100
+  steam_api_sleep_sec: 0.25
+  store_api_sleep_sec: 1.60
+  target_valid_profiles_min: 1200
+  target_valid_profiles_goal: 2000
+  curated_game_pool_max: 1200
+  min_reviews_for_curated_pool: 300
+
+splits:
+  player_train_ratio: 0.67
+  game_calibration_ratio: 0.50
+  game_target_train_ratio: 0.25
+  game_target_test_ratio: 0.25
+
+eligibility:
+  require_country_code: "KZ"
+  require_public_library: true
+  require_total_playtime_gt: 0
+  min_cal_paid_games: 5
+  exclude_itad_steam_giveaways: true
+
+clustering:
+  k_candidates: [3, 4, 5, 6]
+  min_cluster_weight: 0.05
+  features:
+    - log1p_n_cal_paid
+    - cal_played_share
+    - log1p_median_cal_playtime
+    - f2p_playtime_share
+    - median_cal_usd
+    - median_cal_alpha
+    - cal_indie_share
+
+models:
+  logreg:
+    c_reg: 1.0
+    max_iter: 1000
+    include_cluster_alpha_interaction: true
+  lightgbm:
+    learning_rate: 0.05
+    num_leaves: 31
+    n_estimators: 300
+    min_child_samples: 100
+    subsample: 0.8
+    colsample_bytree: 0.8
+    enforce_monotone_price: true
+  mlp:
+    hidden_layer_sizes: [64, 32]
+    activation: "relu"
+    early_stopping: true
+    max_iter: 500
+
+pricing_grid:
+  alpha_min: 0.25
+  alpha_max: 1.25
+  alpha_step: 0.05
+  reach_revenue_tolerance_eps: 0.05
+
+evaluation:
+  bootstrap_iterations: 300
+  ablation_playtime_thresholds_min: [0, 60]
+  sensitivity_kz_friend_share_min: 0.20
